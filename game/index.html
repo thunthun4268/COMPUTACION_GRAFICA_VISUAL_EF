@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hierro Quest 3D</title>
+  <link rel="stylesheet" href="css/hud.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="game"></div>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div class="panel" id="hemo-panel">
+      <div class="label">HEMOGLOBINA <span id="hemo-text">0 / 100</span></div>
+      <div class="bar"><div id="hemo-fill"></div></div>
+    </div>
+    <div class="panel center" id="time-panel"><span id="time">1:30</span></div>
+    <div class="panel right" id="stats-panel">
+      <div>NIVEL <b id="level">1</b> · PUNTAJE <b id="score">0</b></div>
+      <div>VIDAS <span id="lives">♥ ♥ ♥</span> <span id="combo" class="combo"></span></div>
+    </div>
+    <div class="panel help">WASD/Flechas: mover · Shift: correr · Mouse (arrastrar): cámara · Esc: pausa · R: reiniciar · M: sonido</div>
+    <div class="panel" id="map-panel"><div class="label">MAPA</div><canvas id="minimap" width="132" height="132"></canvas></div>
+    <div id="toast"></div>
+  </div>
+
+  <!-- Pantallas -->
+  <div id="screen-loading" class="screen">
+    <h1>Hierro Quest 3D</h1>
+    <p id="loading-text">Cargando recursos… 0 %</p>
+  </div>
+
+  <div id="screen-menu" class="screen hidden">
+    <h1>Hierro Quest 3D</h1>
+    <p>Recoge alimentos ricos en hierro y llena tu hemoglobina antes de que se acabe el tiempo.<br>
+       Esquiva la comida chatarra y los barriles rodantes.</p>
+    <button id="btn-play">Jugar (Enter)</button>
+    <p class="small">Mejor puntaje: <b id="best-menu">0</b></p>
+  </div>
+
+  <div id="screen-pause" class="screen hidden">
+    <h1>Pausa</h1>
+    <button id="btn-resume">Continuar (Esc)</button>
+    <button id="btn-restart-pause">Reiniciar (R)</button>
+  </div>
+
+  <div id="screen-win" class="screen hidden">
+    <h1>¡Victoria!</h1>
+    <p id="win-text"></p>
+    <button id="btn-restart-win">Jugar de nuevo (R)</button>
+    <button id="btn-menu-win" class="secondary">Menú (Esc)</button>
+  </div>
+
+  <div id="screen-lose" class="screen hidden">
+    <h1>Derrota</h1>
+    <p id="lose-text"></p>
+    <button id="btn-restart-lose">Reintentar (R)</button>
+    <button id="btn-menu-lose" class="secondary">Menú (Esc)</button>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
